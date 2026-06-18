@@ -1,0 +1,432 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Test Mystery Shopper</title>
+
+  <style>
+    :root {
+      --primary: #f4c430;
+      --primary-dark: #d4a514;
+      --primary-light: #fff7d6;
+      --bg: #fafafa;
+      --card: #ffffff;
+      --text: #1f2937;
+      --muted: #6b7280;
+      --danger: #dc2626;
+      --border: #e5e7eb;
+      --shadow: 0 12px 30px rgba(0,0,0,.08);
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      background-image: radial-gradient(circle at top right, rgba(244,196,48,.15), transparent 30%);
+    }
+
+    header {
+      background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+      color: #222;
+      padding: 60px 20px;
+      text-align: center;
+      box-shadow: var(--shadow);
+    }
+
+    header h1 {
+      margin: 0;
+      font-size: 2.4rem;
+    }
+
+    header p {
+      margin-top: 10px;
+      opacity: 0.9;
+    }
+
+    main {
+      max-width: 1100px;
+      margin: 32px auto;
+      padding: 0 20px 60px;
+    }
+
+    .point {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 28px;
+      margin-bottom: 28px;
+      box-shadow: var(--shadow);
+      transition: transform .2s ease, box-shadow .2s ease;
+    }
+
+    .point:hover {
+      transform: translateY(-2px);
+    }
+
+    .point h2 {
+      margin: 0 0 14px;
+      color: var(--primary-dark);
+      font-size: 1.5rem;
+    }
+
+    .label {
+      font-weight: 700;
+      color: var(--text);
+    }
+
+    .detail {
+      margin-bottom: 18px;
+    }
+
+    .endpoints {
+      background: var(--code);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 14px 18px;
+      margin: 18px 0;
+    }
+
+    .endpoints h3 {
+      margin: 0 0 8px;
+      font-size: 1rem;
+      color: var(--muted);
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+
+    .endpoints ul {
+      margin: 0;
+      padding-left: 20px;
+    }
+
+    a {
+      color: var(--primary-dark);
+      font-weight: 600;
+      text-decoration: none;
+    }
+
+    .images {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 16px;
+      margin-top: 18px;
+    }
+
+    .images figure {
+      margin: 0;
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      overflow: hidden;
+      background: #fff;
+    }
+
+    .images img {
+      width: 100%;
+      display: block;
+      cursor: pointer;
+      transition: transform .25s ease;
+    }
+
+    .images img:hover {
+      transform: scale(1.03);
+    }
+
+    .images figcaption {
+      padding: 10px 12px;
+      font-size: 0.9rem;
+      color: var(--muted);
+      background: #fafafa;
+    }
+
+    .severity {
+      display: inline-block;
+      padding: 6px 12px;
+      border-radius: 999px;
+      background: var(--primary-light);
+      color: var(--primary-dark);
+      font-size: 0.8rem;
+      font-weight: 700;
+      margin-bottom: 12px;
+    }
+
+    footer {
+      text-align: center;
+      color: var(--muted);
+      padding: 24px;
+      font-size: 0.9rem;
+    }
+    .modal {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(0,0,0,.85);
+      z-index: 9999;
+      justify-content: center;
+      align-items: center;
+      padding: 20px;
+    }
+
+    .modal.active {
+      display: flex;
+    }
+
+    .modal img {
+      max-width: 95vw;
+      max-height: 90vh;
+      border-radius: 12px;
+      box-shadow: 0 20px 60px rgba(0,0,0,.4);
+    }
+
+    .modal-close {
+      position: absolute;
+      top: 20px;
+      right: 30px;
+      color: white;
+      font-size: 40px;
+      cursor: pointer;
+    }
+  </style>
+</head>
+
+<body>
+  <header>
+    <h1>Test Mystery Shopper</h1>
+    <p>Reporte de hallazgos y observaciones funcionales</p>
+  </header>
+
+  <main>
+
+    <section class="point">
+      <span class="severity">Punto 1</span>
+      <h2>No se pueden editar ni borrar movimientos</h2>
+
+      <p class="detail">
+        <span class="label">Detalle:</span>
+        No se puede editar ni borrar movimientos de visitas y sucursales. Si en algún momento existe un error en el alta de una sucursal o si la visita ya no se concluye, no es posible modificarla o eliminarla.
+      </p>
+
+      <div class="endpoints">
+        <h3>Endpoints</h3>
+        <ul>
+          <li><a href="https://www.misteryshoppers.com/empresa/trabajos" target="_blank">Visitas</a></li>
+          <li><a href="https://www.misteryshoppers.com/empresa/sucursales" target="_blank">Sucursales</a></li>
+        </ul>
+      </div>
+
+      <div class="images">
+        <figure>
+          <img src="static/img/punto1_1.png" alt="Evidencia punto 1.1">
+          <figcaption>Punto 1.1</figcaption>
+        </figure>
+        <figure>
+          <img src="static/img/punto1_2.png" alt="Evidencia punto 1.2">
+          <figcaption>Punto 1.2</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section class="point">
+      <span class="severity">Punto 2</span>
+      <h2>La visita puede abrirse sin validar ubicación</h2>
+
+      <p class="detail">
+        <span class="label">Detalle:</span>
+        Se puede abrir y llenar una visita sin necesidad de validar la ubicación actual. La ubicación solo se valida como campo a evaluar y mediante el click de un botón.
+      </p>
+
+      <div class="endpoints">
+        <h3>Endpoints</h3>
+        <ul>
+          <li>App Mystery Shopper</li>
+        </ul>
+      </div>
+
+      <div class="images">
+        <figure>
+          <img src="static/img/punto2_1.png" alt="Evidencia punto 2.1">
+          <figcaption>Punto 2.1</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section class="point">
+      <span class="severity">Punto 3</span>
+      <h2>El input de opciones no admite comas</h2>
+
+      <p class="detail">
+        <span class="label">Detalle:</span>
+        En el cuestionario, el tipo de pregunta "Opciones" indica que las opciones deben ingresarse como lista separada por comas. Sin embargo, al ingresar el carácter coma, el input no lo admite.
+      </p>
+
+      <div class="endpoints">
+        <h3>Endpoints</h3>
+        <ul>
+          <li><a href="https://www.misteryshoppers.com/empresa/crear" target="_blank">Crear Visita</a></li>
+        </ul>
+      </div>
+
+      <div class="images">
+        <figure>
+          <img src="static/img/punto3_1.png" alt="Evidencia punto 3.1">
+          <figcaption>Punto 3.1</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section class="point">
+      <span class="severity">Punto 4</span>
+      <h2>Pago comprometido considera revisiones canceladas</h2>
+
+      <p class="detail">
+        <span class="label">Detalle:</span>
+        El dato de pago comprometido es una suma de todos los pagos, tomando en cuenta también las revisiones que ya fueron canceladas.
+      </p>
+
+      <div class="endpoints">
+        <h3>Endpoints</h3>
+        <ul>
+          <li><a href="https://www.misteryshoppers.com/empresa" target="_blank">Dashboard</a></li>
+          <li><a href="https://www.misteryshoppers.com/empresa/analitica" target="_blank">Analítica</a></li>
+        </ul>
+      </div>
+
+      <div class="images">
+        <figure>
+          <img src="static/img/punto4_1.png" alt="Evidencia punto 4.1">
+          <figcaption>Punto 4.1</figcaption>
+        </figure>
+        <figure>
+          <img src="static/img/punto4_2.png" alt="Evidencia punto 4.2">
+          <figcaption>Punto 4.2</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section class="point">
+      <span class="severity">Punto 5</span>
+      <h2>Información limitada sobre pagos</h2>
+
+      <p class="detail">
+        <span class="label">Detalle:</span>
+        La información sobre los pagos es limitada. Sería conveniente contar con un desglose de lo que se paga a cada usuario, así como datos complementarios para auditoría y seguimiento.
+      </p>
+    </section>
+
+    <section class="point">
+      <span class="severity">Punto 6</span>
+      <h2>Los datos no persisten al seleccionar plantilla</h2>
+
+      <p class="detail">
+        <span class="label">Detalle:</span>
+        Al crear un formulario de visita nuevo, se solicitan tres inputs de texto para la descripción de la visita y una breve descripción de lo que se realiza. Una vez ingresados estos datos, al seleccionar la plantilla de preguntas, la página hace reload y se borran los datos capturados.
+      </p>
+
+      <div class="endpoints">
+        <h3>Endpoints</h3>
+        <ul>
+          <li><a href="https://www.misteryshoppers.com/empresa/crear" target="_blank">Crear Visita</a></li>
+        </ul>
+      </div>
+
+      <div class="images">
+        <figure>
+          <img src="static/img/punto6_1.png" alt="Evidencia punto 6.1">
+          <figcaption>Punto 6.1</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section class="point">
+      <span class="severity">Punto 7</span>
+      <h2>No permite iniciar nuevas visitas aceptadas</h2>
+
+      <p class="detail">
+        <span class="label">Detalle:</span>
+        Ya no permite iniciar nuevas visitas aceptadas desde la app del Mystery Shopper.
+      </p>
+
+      <div class="endpoints">
+        <h3>Endpoints</h3>
+        <ul>
+          <li>App Mystery Shopper</li>
+        </ul>
+      </div>
+
+      <div class="images">
+        <figure>
+          <img src="static/img/punto7_1.png" alt="Evidencia punto 7.1">
+          <figcaption>Punto 7.1</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section class="point">
+      <span class="severity">Punto 8</span>
+      <h2>Desfase de un día en fecha límite</h2>
+
+      <p class="detail">
+        <span class="label">Detalle:</span>
+        La fecha límite agregada en el formulario no coincide con la que se muestra en la app de Mystery Shopper ni en el dashboard de empresa. Presenta un desfase de un día al generarse.
+      </p>
+
+      <div class="endpoints">
+        <h3>Endpoints</h3>
+        <ul>
+          <li>App Mystery Shopper</li>
+        </ul>
+      </div>
+
+      <div class="images">
+        <figure>
+          <img src="static/img/punto8_2.png" alt="Evidencia punto 8.1">
+          <figcaption>Punto 8.1</figcaption>
+        </figure>
+        <figure>
+          <img src="static/img/punto8_1.png" alt="Evidencia punto 8.2">
+          <figcaption>Punto 8.2</figcaption>
+        </figure>
+        <figure>
+          <img src="static/img/punto8_3.png" alt="Evidencia punto 8.3">
+          <figcaption>Punto 8.3</figcaption>
+        </figure>
+        <figure>
+          <img src="static/img/punto8_4.png" alt="Evidencia punto 8.4">
+          <figcaption>Punto 8.4</figcaption>
+        </figure>
+      </div>
+    </section>
+
+  </main>
+
+  <footer>
+    Reporte generado para revisión funcional de Mystery Shopper.
+  </footer>
+</body>
+<div class="modal" id="imageModal">
+  <span class="modal-close">&times;</span>
+  <img id="modalImage" src="" alt="Vista ampliada">
+</div>
+
+<script>
+const modal = document.getElementById('imageModal');
+const modalImage = document.getElementById('modalImage');
+
+document.querySelectorAll('.images img').forEach(img => {
+  img.addEventListener('click', () => {
+    modalImage.src = img.src;
+    modal.classList.add('active');
+  });
+});
+
+modal.addEventListener('click', () => {
+  modal.classList.remove('active');
+});
+</script>
+</html>
