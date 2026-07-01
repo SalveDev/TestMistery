@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Test Mystery Shopper</title>
+  <title>Test 2 Mystery Shopper</title>
 
   <style>
     :root {
@@ -197,7 +197,7 @@
 
 <body>
   <header>
-    <h1>Test Mystery Shopper</h1>
+    <h1>Test 2 Mystery Shopper</h1>
     <p>Reporte de hallazgos y observaciones funcionales</p>
   </header>
 
@@ -205,18 +205,17 @@
 
     <section class="point">
       <span class="severity">Punto 1</span>
-      <h2>No se pueden editar ni borrar movimientos</h2>
+      <h2>Las visitas inconclusas permanecen abiertas</h2>
 
       <p class="detail">
         <span class="label">Detalle:</span>
-        No se puede editar ni borrar movimientos de visitas y sucursales. Si en algún momento existe un error en el alta de una sucursal o si la visita ya no se concluye, no es posible modificarla o eliminarla.
+        Si el shopper no concluye una visita, no existe una opción para eliminarla o archivarla, por lo que permanece abierta indefinidamente.
       </p>
 
       <div class="endpoints">
         <h3>Endpoints</h3>
         <ul>
           <li><a href="https://www.misteryshoppers.com/empresa/trabajos" target="_blank">Visitas</a></li>
-          <li><a href="https://www.misteryshoppers.com/empresa/sucursales" target="_blank">Sucursales</a></li>
         </ul>
       </div>
 
@@ -225,20 +224,16 @@
           <img src="static/img/punto1_1.png" alt="Evidencia punto 1.1">
           <figcaption>Punto 1.1</figcaption>
         </figure>
-        <figure>
-          <img src="static/img/punto1_2.png" alt="Evidencia punto 1.2">
-          <figcaption>Punto 1.2</figcaption>
-        </figure>
       </div>
     </section>
 
     <section class="point">
       <span class="severity">Punto 2</span>
-      <h2>La visita puede abrirse sin validar ubicación</h2>
+      <h2>Captura de ubicación redundante</h2>
 
       <p class="detail">
         <span class="label">Detalle:</span>
-        Se puede abrir y llenar una visita sin necesidad de validar la ubicación actual. La ubicación solo se valida como campo a evaluar y mediante el click de un botón.
+        La lógica ahora valida la ubicación al inicio: solicita permisos, obtiene las coordenadas del shopper y muestra una alerta con la distancia cuando está fuera del rango configurado para la sucursal. Sin embargo, el botón de captura de ubicación continúa activo. Aunque no afecta la operación, resulta redundante porque la ubicación podría gestionarse y almacenarse desde la validación inicial.
       </p>
 
       <div class="endpoints">
@@ -253,22 +248,26 @@
           <img src="static/img/punto2_1.png" alt="Evidencia punto 2.1">
           <figcaption>Punto 2.1</figcaption>
         </figure>
+        <figure>
+          <img src="static/img/punto2_2.png" alt="Evidencia punto 2.2">
+          <figcaption>Punto 2.2</figcaption>
+        </figure>
       </div>
     </section>
 
     <section class="point">
       <span class="severity">Punto 3</span>
-      <h2>El input de opciones no admite comas</h2>
+      <h2>La geolocalización de la sucursal es opcional</h2>
 
       <p class="detail">
         <span class="label">Detalle:</span>
-        En el cuestionario, el tipo de pregunta "Opciones" indica que las opciones deben ingresarse como lista separada por comas. Sin embargo, al ingresar el carácter coma, el input no lo admite.
+        Al registrar una sucursal, el formulario indica que la ubicación en el mapa es opcional. Si no se registra, la visita omite esta validación y puede abrirse sin restricciones, incluso desde otro estado, tal como advierte la propia plataforma.
       </p>
 
       <div class="endpoints">
         <h3>Endpoints</h3>
         <ul>
-          <li><a href="https://www.misteryshoppers.com/empresa/crear" target="_blank">Crear Visita</a></li>
+          <li><a href="https://www.misteryshoppers.com/empresa/sucursales" target="_blank">Sucursales</a></li>
         </ul>
       </div>
 
@@ -277,23 +276,26 @@
           <img src="static/img/punto3_1.png" alt="Evidencia punto 3.1">
           <figcaption>Punto 3.1</figcaption>
         </figure>
+        <figure>
+          <img src="static/img/punto3_2.png" alt="Evidencia punto 3.2">
+          <figcaption>Punto 3.2</figcaption>
+        </figure>
       </div>
     </section>
 
     <section class="point">
       <span class="severity">Punto 4</span>
-      <h2>Pago comprometido considera revisiones canceladas</h2>
+      <h2>El domicilio no coincide necesariamente con el mapa</h2>
 
       <p class="detail">
         <span class="label">Detalle:</span>
-        El dato de pago comprometido es una suma de todos los pagos, tomando en cuenta también las revisiones que ya fueron canceladas.
+        Los campos de domicilio, estado y ciudad son independientes de la ubicación asignada en el mapa. Es posible capturar cualquier texto como domicilio, elegir un estado distinto y marcar otro punto geográfico sin que el sistema valide la congruencia entre estos datos.
       </p>
 
       <div class="endpoints">
         <h3>Endpoints</h3>
         <ul>
-          <li><a href="https://www.misteryshoppers.com/empresa" target="_blank">Dashboard</a></li>
-          <li><a href="https://www.misteryshoppers.com/empresa/analitica" target="_blank">Analítica</a></li>
+          <li><a href="https://www.misteryshoppers.com/empresa/sucursales" target="_blank">Sucursales</a></li>
         </ul>
       </div>
 
@@ -302,36 +304,46 @@
           <img src="static/img/punto4_1.png" alt="Evidencia punto 4.1">
           <figcaption>Punto 4.1</figcaption>
         </figure>
-        <figure>
-          <img src="static/img/punto4_2.png" alt="Evidencia punto 4.2">
-          <figcaption>Punto 4.2</figcaption>
-        </figure>
       </div>
     </section>
 
     <section class="point">
       <span class="severity">Punto 5</span>
-      <h2>Información limitada sobre pagos</h2>
+      <h2>Mensaje confuso al archivar sucursales</h2>
 
       <p class="detail">
         <span class="label">Detalle:</span>
-        La información sobre los pagos es limitada. Sería conveniente contar con un desglose de lo que se paga a cada usuario, así como datos complementarios para auditoría y seguimiento.
-      </p>
-    </section>
-
-    <section class="point">
-      <span class="severity">Punto 6</span>
-      <h2>Los datos no persisten al seleccionar plantilla</h2>
-
-      <p class="detail">
-        <span class="label">Detalle:</span>
-        Al crear un formulario de visita nuevo, se solicitan tres inputs de texto para la descripción de la visita y una breve descripción de lo que se realiza. Una vez ingresados estos datos, al seleccionar la plantilla de preguntas, la página hace reload y se borran los datos capturados.
+        El sistema impide archivar sucursales que tienen visitas abiertas. Al intentar hacerlo, el mensaje de alerta no explica claramente esta condición y puede generar confusión.
       </p>
 
       <div class="endpoints">
         <h3>Endpoints</h3>
         <ul>
-          <li><a href="https://www.misteryshoppers.com/empresa/crear" target="_blank">Crear Visita</a></li>
+          <li><a href="https://www.misteryshoppers.com/empresa/sucursales" target="_blank">Sucursales</a></li>
+        </ul>
+      </div>
+
+      <div class="images">
+        <figure>
+          <img src="static/img/punto5_1.png" alt="Evidencia punto 5.1">
+          <figcaption>Punto 5.1</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section class="point">
+      <span class="severity">Punto 6</span>
+      <h2>El shopper no puede ver el motivo de corrección</h2>
+
+      <p class="detail">
+        <span class="label">Detalle:</span>
+        Al enviar una revisión a corrección, se solicita un comentario con el motivo. Después de registrarlo, el shopper no puede consultarlo en ninguna parte del proceso dentro de la app.
+      </p>
+
+      <div class="endpoints">
+        <h3>Endpoints</h3>
+        <ul>
+          <li><a href="https://www.misteryshoppers.com/empresa/validacion" target="_blank">Validación</a></li>
         </ul>
       </div>
 
@@ -340,16 +352,24 @@
           <img src="static/img/punto6_1.png" alt="Evidencia punto 6.1">
           <figcaption>Punto 6.1</figcaption>
         </figure>
+        <figure>
+          <img src="static/img/punto6_2.png" alt="Evidencia punto 6.2">
+          <figcaption>Punto 6.2</figcaption>
+        </figure>
+        <figure>
+          <img src="static/img/punto6_3.png" alt="Evidencia punto 6.3">
+          <figcaption>Punto 6.3</figcaption>
+        </figure>
       </div>
     </section>
 
     <section class="point">
       <span class="severity">Punto 7</span>
-      <h2>No permite iniciar nuevas visitas aceptadas</h2>
+      <h2>Los comentarios del shopper no son visibles para la empresa</h2>
 
       <p class="detail">
         <span class="label">Detalle:</span>
-        Ya no permite iniciar nuevas visitas aceptadas desde la app del Mystery Shopper.
+        El shopper puede enviar comentarios de mejora u observaciones desde la app, pero estos no aparecen en ningún módulo de la plataforma de empresa.
       </p>
 
       <div class="endpoints">
@@ -367,48 +387,11 @@
       </div>
     </section>
 
-    <section class="point">
-      <span class="severity">Punto 8</span>
-      <h2>Desfase de un día en fecha límite</h2>
-
-      <p class="detail">
-        <span class="label">Detalle:</span>
-        La fecha límite agregada en el formulario no coincide con la que se muestra en la app de Mystery Shopper ni en el dashboard de empresa. Presenta un desfase de un día al generarse.
-      </p>
-
-      <div class="endpoints">
-        <h3>Endpoints</h3>
-        <ul>
-          <li>App Mystery Shopper</li>
-        </ul>
-      </div>
-
-      <div class="images">
-        <figure>
-          <img src="static/img/punto8_2.png" alt="Evidencia punto 8.1">
-          <figcaption>Punto 8.1</figcaption>
-        </figure>
-        <figure>
-          <img src="static/img/punto8_1.png" alt="Evidencia punto 8.2">
-          <figcaption>Punto 8.2</figcaption>
-        </figure>
-        <figure>
-          <img src="static/img/punto8_3.png" alt="Evidencia punto 8.3">
-          <figcaption>Punto 8.3</figcaption>
-        </figure>
-        <figure>
-          <img src="static/img/punto8_4.png" alt="Evidencia punto 8.4">
-          <figcaption>Punto 8.4</figcaption>
-        </figure>
-      </div>
-    </section>
-
   </main>
 
   <footer>
     Reporte generado para revisión funcional de Mystery Shopper.
   </footer>
-</body>
 <div class="modal" id="imageModal">
   <span class="modal-close">&times;</span>
   <img id="modalImage" src="" alt="Vista ampliada">
@@ -429,4 +412,5 @@ modal.addEventListener('click', () => {
   modal.classList.remove('active');
 });
 </script>
+</body>
 </html>
